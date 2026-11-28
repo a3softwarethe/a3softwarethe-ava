@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A3 Software | Escola de Tecnologia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --primary: #004aad;
+            --primary-dark: #003580;
+            --accent: #00ff88;
+            --dark: #0a192f;
+            --light: #f8f9fa;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Glassmorphism */
+        .navbar {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary) !important;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        /* Hero Section Modernized */
+        .hero {
+            background: radial-gradient(circle at top right, var(--primary), var(--dark));
+            color: white;
+            padding: 120px 0;
+            position: relative;
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+        .hero h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        .hero .lead {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Interactive Buttons */
+        .btn-cta {
+            background: var(--accent);
+            color: var(--dark);
+            font-weight: 700;
+            border-radius: 50px;
+            padding: 15px 40px;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.3);
+        }
+        .btn-cta:hover {
+            background: white;
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 255, 136, 0.4);
+            color: var(--primary);
+        }
+
+        /* Media Carousel Section */
+        .media-section {
+            padding: 100px 0;
+            background: white;
+        }
+        .carousel-container {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            border: 8px solid white;
+        }
+        .carousel-item video, .carousel-item img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+        .carousel-caption {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            padding: 1rem;
+            bottom: 30px;
+        }
+
+        /* Course Grid Modern */
+        .course-grid { padding: 100px 0; background: #f0f2f5; }
+        .course-card {
+            background: white;
+            border: none;
+            border-radius: 24px;
+            padding: 40px;
+            transition: all 0.4s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .course-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+            border-color: var(--accent);
+        }
+        .course-icon {
+            font-size: 50px;
+            margin-bottom: 25px;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .course-card:hover .course-icon { transform: scale(1.2) rotate(10deg); }
+
+        .badge-category {
+            background: var(--primary);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 50px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        /* Footer Modern */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0;
+        }
+        .footer-link { color: rgba(255,255,255,0.6); text-decoration: none; transition: 0.3s; }
+        .footer-link:hover { color: var(--accent); }
+
+        /* Animations */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <img src="assets/a3_software.png" alt="Logo" style="height: 40px; margin-right: 10px;">
+            A3 SOFTWARE
+        </a>
+        <div class="ms-auto d-flex align-items-center">
+            <a href="javascript:void(0)" class="btn btn-link text-decoration-none text-dark fw-semibold me-2" onclick="alert('Converse com seu instrutor para Emissão do Certificado.')">Certificado</a>
+            <a href="/ava" class="btn btn-link text-decoration-none text-dark fw-semibold me-2">Login Aluno</a>
+            <a href="#footer" class="btn btn-link text-decoration-none text-dark fw-semibold me-3">Contato</a>
+
+            <div class="me-3">
+                <button class="btn btn-outline-dark" onclick="toggleSearch()">🔍</button>
+                <input type="text" id="searchInput" placeholder="Buscar..." style="display:none; width: 120px;">
+            </div>
+
+            <a href="https://tally.so/r/D4e0op" class="btn btn-primary bg-primary px-4 rounded-pill fw-bold">Inscreva-se</a>
+        </div>
+    </div>
+</nav>
+
+<header class="hero text-center">
+    <div class="container">
+        <h1 class="animate__animated animate__fadeInDown">Aprenda Tecnologia <br><span style="color: var(--accent);">de Verdade.</span></h1>
+        <p class="lead animate__animated animate__fadeInUp animate__delay-1s">Sua escola de programação na Grande Santa Maria. Aulas híbridas, suporte real e certificação reconhecida.</p>
+
+        <!-- Vídeos -->
+        <div class="container my-5">
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6">
+                    <div class="ratio ratio-16x9">
+                        <iframe src="https://www.youtube.com/embed/wX9iNiPHWxo" title="YouTube video" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="ratio ratio-16x9">
+                        <video class="w-100" controls>
+                            <source src="assets/video_promocional_a3_software_2026_20261114.mp4" type="video/mp4">
+                            Seu navegador não suporta vídeos.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="animate__animated animate__fadeInUp animate__delay-2s">
+            <a href="#cursos" class="btn btn-cta shadow">Explorar Cursos</a>
+        </div>
+    </div>
+</header>
+
+<section class="media-section container reveal">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Experiência A3 Software</h2>
+        <p class="text-muted">Veja nossa estrutura e o sucesso de nossos alunos</p>
+    </div>
+    <div class="carousel-container">
+        <div id="studentCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="assets/sala_de_aula_1.jpeg" class="d-block w-100" alt="Sala de Aula">
+                    <div class="carousel-caption">
+                        <h5>Nossa Sala de Aula</h5>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#studentCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#studentCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Modal do Vídeo -->
+<div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="assets/investimento.png" alt="Investimento" class="img-fluid w-100 rounded">
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Nova seção de Eventos -->
+    <section class="container my-5 reveal">
+        <h2 class="text-center fw-bold mb-4">Agenda de Eventos</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <a href="eventos.html" class="text-decoration-none">
+                    <div class="course-card text-center">
+                        <img src="assets/sala_de_aula_1.jpeg" class="img-fluid rounded mb-3" alt="Sala de Aula">
+                        <h3>Apresentação do Curso</h3>
+                        <p class="text-muted">Clique para ver detalhes do encontro.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+<section id="cursos" class="course-grid">
+    <div class="container">
+        <div class="text-center mb-5 reveal">
+            <h2 class="fw-bold display-5">Nossos Treinamentos</h2>
+            <p class="text-muted">Cursos focados no mercado de trabalho real</p>
+        </div>
+        <div class="row g-4">
+            <!-- Course 1 -->
+            <div class="col-md-4 reveal">
+                <div class="course-card text-center">
+                    <span class="course-icon">📚</span>
+                    <span class="badge-category">Iniciante</span>
+                    <h3>Sistemas de Informação e Lógica</h3>
+                    <p class="text-muted">Fundamentos essenciais para iniciar sua carreira em tecnologia. Aprenda lógica e conceitos básicos.</p>
+                    <a href="/ava" class="btn btn-outline-primary rounded-pill px-4 fw-bold">Acessar Plataforma →</a>
+                </div>
+            </div>
+            <!-- Course 2 -->
+            <div class="col-md-4 reveal">
+                <div class="course-card text-center">
+                    <span class="course-icon">🗄️</span>
+                    <span class="badge-category">Dados</span>
+                    <h3>SQL e Banco de Dados</h3>
+                    <p class="text-muted">Introdução a bancos relacionais, consultas SQL e modelagem para projetos reais.</p>
+                    <a href="/ava" class="btn btn-outline-primary rounded-pill px-4 fw-bold">Acessar Plataforma →</a>
+                </div>
+            </div>
+            <!-- Course 3 -->
+            <div class="col-md-4 reveal">
+                <div class="course-card text-center">
+                    <span class="course-icon">🌐</span>
+                    <span class="badge-category">Web</span>
+                    <h3>Introdução à API REST</h3>
+                    <p class="text-muted">Aprenda a criar e consumir APIs RESTful, microsserviços e integração entre sistemas.</p>
+                    <a href="/ava" class="btn btn-outline-primary rounded-pill px-4 fw-bold">Acessar Plataforma →</a>
+                </div>
+            </div>
+            <!-- Course 4 -->
+            <div class="col-md-4 reveal">
+                <div class="course-card text-center">
+                    <span class="course-icon">☕</span>
+                    <span class="badge-category">Back-end</span>
+                    <h3>POO (Java e Python)</h3>
+                    <p class="text-muted">Desenvolvimento web com as linguagens mais demandadas: Java e Python orientado a objetos.</p>
+                    <a href="/ava" class="btn btn-outline-primary rounded-pill px-4 fw-bold">Acessar Plataforma →</a>
+                </div>
+            </div>
+            <!-- Course 5 -->
+            <div class="col-md-4 reveal">
+                <div class="course-card text-center">
+                    <span class="course-icon">☁️</span>
+                    <span class="badge-category">BigData</span>
+                    <h3>BigData</h3>
+                    <p class="text-muted">Armazenamento, processamento e análise de grandes volumes de dados utilizando ferramentas como Spark, Hadoop e serviços gerenciados na nuvem.</p>
+                    <a href="/ava" class="btn btn-outline-primary rounded-pill px-4 fw-bold">Acessar Plataforma →</a>
+                </div>
+            </div>
+            <!-- Course 6 -->
+            <div class="col-md-4 reveal">
+                <div class="course-card text-center">
+                    <span class="course-icon">🤖</span>
+                    <span class="badge-category">IA</span>
+                    <h3>Engenharia de Prompts de IA</h3>
+                    <p class="text-muted">Aprenda a trabalhar com IA generativa e criação de prompts eficientes para o dia a dia.</p>
+                    <a href="/ava" class="btn btn-outline-primary rounded-pill px-4 fw-bold">Acessar Plataforma →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5 reveal">
+    <h2 class="text-center fw-bold mb-4">Nossa Localização</h2>
+    <div class="text-center">
+        <div class="ratio ratio-21x9 mx-auto" style="max-width: 800px;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4797.452918119361!2d-42.82791252421524!3d-5.0077433510197995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x78e3f8103f3a43f%3A0x9b784957bea18a5d!2sA3%20Software%20-%20Cursos%20e%20Consultoria%20em%20TI!5e1!3m2!1spt-BR!2sbr!4v1795715393446!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+    </div>
+</section>
+
+<footer class="text-center" id="footer">
+    <div class="container">
+        <h3 class="fw-bold mb-4">A3 SOFTWARE</h3>
+        <div class="d-flex justify-content-center gap-4 mb-4">
+            <a href="#" class="footer-link">Sobre nós</a>
+            <a href="#" class="footer-link">Cursos</a>
+            <a href="#footer" class="footer-link">Contato</a>
+            <a href="https://www.instagram.com/a3softwarethe/" class="footer-link" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+                    <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.556 0 5.829 0 8c0 2.171.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 8 0m0 1.5c2.14 0 2.392.01 3.238.048.78.036 1.203.166 1.485.276.373.145.64.319.92.599s.454.547.599.92c.11.281.24.705.276 1.485.038.846.048 1.098.048 3.238s-.01 2.392-.048 3.238c-.036.78-.166 1.203-.276 1.485-.145.373-.319.64-.599.92s-.547.454-.92.599c-.281.11-.705.24-1.485.276-.846.038-1.098.048-3.238.048s-2.392-.01-3.238-.048c-.78-.036-1.203-.166-1.485-.276-.373-.145-.64-.319-.92-.599s-.454-.547-.599-.92c-.11-.281-.24-.705-.276-1.485-.038-.846-.048-1.098-.048-3.238s.01-2.392.048-3.238c.036-.78.166-1.203.276-1.485.145-.373.319-.64.599-.92s.547-.454.92-.599c.281-.11.705-.24 1.485-.276.846-.038 1.098-.048 3.238-.048z"/>
+                    <path d="M8 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M8 2a6 6 0 1 1 0 12A6 6 0 0 1 8 2z"/>
+                    <path d="M11.5 4a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/>
+                </svg>
+            </a>
+        </div>
+        <p class="mb-0 text-white-50">
+            WhatsApp:
+            <a href="https://wa.me/5586995129383" class="footer-link" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
+                    <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.008-3.568c0-3.639 2.961-6.6 6.6-6.6 1.762 0 3.42.688 4.666 1.936a6.6 6.6 0 0 1 1.936 4.666c-.004 3.639-2.965 6.6-6.6 6.6zm3.507-4.972c-.192-.096-1.135-.56-1.31-.624-.174-.064-.302-.096-.43.096-.128.192-.495.624-.607.752-.112.128-.224.144-.414.048-.192-.096-.81-.299-1.543-.952-.57-.508-.955-1.136-1.067-1.328-.113-.192-.012-.296.084-.392.086-.086.192-.224.288-.336.096-.112.128-.192.192-.32.064-.128.032-.239-.016-.336-.048-.096-.43-1.04-.59-1.424-.158-.371-.318-.32-.43-.326-.111-.006-.239-.006-.367-.006-.128 0-.336.048-.511.24-.176.192-.672.656-.672 1.599s.46 1.839.524 2.032c.064.192.896 2.144 2.169 3.012.302.203.539.324.723.414.305.144.584.124.803.076.244-.052.75-.306.856-.603.107-.297.107-.552.076-.603-.031-.052-.112-.084-.208-.132z"/>
+                </svg>
+                86 99512-9383
+            </a>
+            |
+            <a href="mailto:a3softwarethe@gmail.com" class="footer-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-envelope" viewBox="0 0 16 16">
+                    <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.817-5.164-3.442L8 10.071l-1.963-1.485L1.034 16H14.966zM1 11.105l4.708-2.897L1 5.383z"/>
+                </svg>
+                a3softwarethe@gmail.com
+            </a>
+        </p>
+        <p class="small text-white-50 mt-3">&copy; 2026 A3 Software. Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Reveal animation on scroll
+    function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            var elementVisible = 150;
+            if (elementTop < windowHeight - elementVisible) {
+                reveals[i].classList.add("active");
+            }
+        }
+    }
+    window.addEventListener("scroll", reveal);
+    // Trigger initial
+    reveal();
+
+    // Lógica do Popup do Vídeo
+    window.addEventListener('load', function() {
+        var videoModal = new bootstrap.Modal(document.getElementById('videoModal'));
+        videoModal.show();
+    });
+
+    // Toggle Search
+    function toggleSearch() {
+        var input = document.getElementById('searchInput');
+        if (input.style.display === 'none') {
+            input.style.display = 'inline-block';
+            input.focus();
+        } else {
+            input.style.display = 'none';
+        }
+    }
+</script>
+</body>
+</html>

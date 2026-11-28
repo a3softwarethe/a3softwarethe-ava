@@ -1,0 +1,16 @@
+# Moodle specific ignores
+/ava/config.php
+/moodledata/
+/backup/
+*.sql
+*.zip
+*.tar.gz
+
+# Node/npm (if any)
+node_modules/
+
+# IDE/System files
+.DS_Store
+.vscode/
+.idea/
+.cache/
