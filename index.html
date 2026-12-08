@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A3 Software | Escola de Tecnologia</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#004aad">
+    <link rel="apple-touch-icon" href="assets/a3_software.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
@@ -259,7 +262,7 @@
             <div class="col-md-6">
                 <a href="eventos.html" class="text-decoration-none">
                     <div class="course-card text-center">
-                        <img src="assets/sala_de_aula_1.jpeg" class="img-fluid rounded mb-3" alt="Sala de Aula">
+                        <img src="assets/eventos_random.jpg" class="img-fluid rounded mb-3" alt="Evento Aleatório">
                         <h3>Apresentação do Curso</h3>
                         <p class="text-muted">Clique para ver detalhes do encontro.</p>
                     </div>
@@ -384,6 +387,11 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js');
+    }
+</script>
 <script>
     // Reveal animation on scroll
     function reveal() {
