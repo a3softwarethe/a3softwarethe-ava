@@ -1,16 +1,18 @@
-# Moodle specific ignores
-/ava/config.php
-/moodledata/
-/backup/
+# Moodle Core (não queremos subir o core todo)
+ava/
+moodledata/
+
+# Arquivos sensíveis
+config.php
+.env
 *.sql
 *.zip
 *.tar.gz
 
-# Node/npm (if any)
-node_modules/
+# Ambiente Python
+api/venv/
+api/__pycache__/
+*.log
 
-# IDE/System files
+# Outros
 .DS_Store
-.vscode/
-.idea/
-.cache/
