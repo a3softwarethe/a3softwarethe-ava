@@ -34,6 +34,95 @@
             padding: 1rem 0;
             transition: all 0.3s ease;
         }
+
+        /* Floating Secretary Widget */
+        .floating-secretary {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1050;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #004aad, #0a192f);
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0, 74, 173, 0.4);
+            border: 2px solid rgba(0, 255, 136, 0.4);
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(8px);
+        }
+        .floating-secretary:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 15px 35px rgba(0, 255, 136, 0.45);
+            border-color: #00ff88;
+            color: #ffffff;
+        }
+        .floating-secretary .avatar-pulse {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            background: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .floating-secretary .avatar-pulse::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #00ff88;
+            border: 2px solid #004aad;
+            border-radius: 50%;
+            bottom: 0;
+            right: 0;
+            animation: pulse-dot 1.8s infinite;
+        }
+        @keyframes pulse-dot {
+            0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(0, 255, 136, 0); }
+            100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
+        }
+        .floating-secretary .secretary-info {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        .floating-secretary .secretary-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: -0.2px;
+        }
+        .floating-secretary .secretary-sub {
+            font-size: 0.75rem;
+            color: #00ff88;
+            font-weight: 500;
+        }
+        @media (max-width: 576px) {
+            .floating-secretary {
+                bottom: 15px;
+                right: 15px;
+                padding: 10px 16px;
+            }
+            .floating-secretary .avatar-pulse {
+                width: 36px;
+                height: 36px;
+                font-size: 18px;
+            }
+            .floating-secretary .secretary-title {
+                font-size: 0.85rem;
+            }
+            .floating-secretary .secretary-sub {
+                font-size: 0.7rem;
+            }
+        }
         .navbar-brand {
             font-weight: 700;
             color: var(--primary) !important;
@@ -254,6 +343,14 @@
     </div>
   </div>
 </div>
+
+    <a href="secretaria.html" class="floating-secretary">
+        <div class="avatar-pulse">🤖</div>
+        <div class="secretary-info">
+            <span class="secretary-title">Secretária Virtual</span>
+            <span class="secretary-sub">Tire suas dúvidas</span>
+        </div>
+    </a>
 
     <!-- Nova seção de Eventos -->
     <section class="container my-5 reveal">
