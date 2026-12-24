@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roleta da Sorte — A3 Software</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="top">
+  <img class="logo" src="logo.jpeg" alt="A3 Software — Escola de Programação">
+  <div>
+    <h1>Roleta da Sorte</h1>
+    <p class="tagline">A3 SOFTWARE — TECNOLOGIA, EDUCAÇÃO E INOVAÇÃO</p>
+  </div>
+  <button id="muteBtn" class="ghost" title="Ligar/desligar som" aria-label="Som">🔊</button>
+</header>
+
+<main class="layout">
+  <!-- PALCO DO SORTEIO -->
+  <section class="stage-card">
+    <nav class="tabs" id="modeTabs" aria-label="Modo de sorteio">
+      <button data-mode="wheel" class="active">🎡 Roleta da Sorte</button>
+      <button data-mode="machine">🎰 Máquina de Sorteio</button>
+      <button data-mode="cards">🃏 Cartões Misteriosos</button>
+    </nav>
+
+    <div id="stage">
+      <div id="viewWheel" class="view">
+        <div class="wheel-wrap">
+          <div class="pointer"></div>
+          <canvas id="wheel" width="900" height="900"></canvas>
+          <div class="hub">A3</div>
+        </div>
+      </div>
+      <div id="viewMachine" class="view hidden">
+        <div class="slot"><div id="slotName">?</div></div>
+      </div>
+      <div id="viewCards" class="view hidden">
+        <div id="cards" class="cards"></div>
+      </div>
+    </div>
+
+    <p id="status" class="status" aria-live="polite">Pronto para sortear!</p>
+    <button id="spinBtn" class="spin">GIRAR ROLETA!</button>
+
+    <div class="options">
+      <label><input type="radio" name="repeat" value="allow" checked> Vencedor pode ser sorteado de novo</label>
+      <label><input type="radio" name="repeat" value="remove"> Remover vencedor das próximas rodadas</label>
+      <button id="resetBtn" class="ghost">↺ Reiniciar sorteio</button>
+    </div>
+  </section>
+
+  <!-- PAINEL LATERAL -->
+  <aside class="side">
+    <section class="panel">
+      <h2>Participantes <span id="count" class="badge">0</span></h2>
+      <textarea id="nameInput" rows="4" placeholder="Digite um nome por linha"></textarea>
+      <div class="row">
+        <button id="addBtn" class="primary">+ Adicionar</button>
+        <label class="file-btn ghost">📂 TXT / CSV<input type="file" id="fileInput" accept=".txt,.csv,text/plain,text/csv" hidden></label>
+        <button id="clearBtn" class="danger">Limpar lista</button>
+      </div>
+      <ul id="list" class="list"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Histórico <button id="clearHistory" class="ghost small">Limpar</button></h2>
+      <ol id="history" class="list history"></ol>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">A3 SOFTWARE — TECNOLOGIA, EDUCAÇÃO E INOVAÇÃO</footer>
+
+<!-- RESULTADO -->
+<div id="result" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="result-box">
+    <div class="party">🎉 PARABÉNS! 🎉</div>
+    <div class="who">O GRANDE ESCOLHIDO FOI:</div>
+    <div id="winnerName" class="winner">—</div>
+    <div class="row center">
+      <button id="againBtn" class="spin small">NOVO SORTEIO</button>
+      <button id="closeBtn" class="ghost">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

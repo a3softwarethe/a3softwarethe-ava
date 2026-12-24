@@ -123,6 +123,34 @@
                 font-size: 0.7rem;
             }
         }
+
+        /* Floating Roulette Widget */
+        .floating-roulette {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            z-index: 1050;
+            width: 50px;
+            height: 50px;
+            background: #ff0000;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(255, 0, 0, 0.4);
+            border: 2px solid #fff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .floating-roulette:hover {
+            transform: scale(1.1) rotate(15deg);
+            background: #cc0000;
+        }
+        .roulette-icon { font-size: 24px; }
+        @media (max-width: 576px) {
+            .floating-roulette { bottom: 85px; right: 15px; }
+        }
         .navbar-brand {
             font-weight: 700;
             color: var(--primary) !important;
@@ -350,6 +378,10 @@
             <span class="secretary-title">Secretária Virtual</span>
             <span class="secretary-sub">Tire suas dúvidas</span>
         </div>
+    </a>
+
+    <a href="roleta/index.html" class="floating-roulette" title="Jogar Roleta de Natal">
+        <div class="roulette-icon">🎁</div>
     </a>
 
     <!-- Nova seção de Eventos -->
