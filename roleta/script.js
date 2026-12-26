@@ -182,7 +182,7 @@ function spinWheel(idx, count) {
     const finalMod = (((-(idx + 0.5) * seg - offset) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
     const cur = ((state.rotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
     const delta = ((finalMod - cur) + Math.PI * 2) % (Math.PI * 2) + (5 + randInt(3)) * Math.PI * 2;
-    const start = state.rotation, dur = 6000, t0 = performance.now();
+    const start = state.rotation, dur = 18000, t0 = performance.now();
     let lastSeg = -1;
     (function frame(now) {
       const t = Math.min(1, (now - t0) / dur);
