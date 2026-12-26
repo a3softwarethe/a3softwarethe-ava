@@ -275,7 +275,7 @@ async function startDraw() {
       else await spinCards(winner, items);
     } finally { clearInterval(msgTimer); }
 
-    await sleep(400);
+    // Efeito imediato: chamar finish() sem delay extra
     finish(winner);
   } catch (err) {
     console.error(err); toast("Ocorreu um erro no sorteio. Tente novamente.");
